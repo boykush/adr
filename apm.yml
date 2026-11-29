@@ -11,7 +11,7 @@ includes: auto
 dependencies:
   apm:
     - boykush/wiki/plugins/wiki-remote-mcp#29d89d60302247578487059899805a7da39a72b2 # wiki-remote-mcp--v0.1.0
-    - boykush/backstage-app/agent-plugins/catalog-remote-mcp#6c54c07ff81a2034cac9676f359af06df3a22cb7 # catalog-remote-mcp--v0.1.0
+    - boykush/backstage-app/agent-plugins/catalog-remote-mcp#c48cf80dbdf9fba7df82089c076a826bcb344815 # catalog-remote-mcp--v0.2.0
     # この repo が配る plugin を、consumer と同じ package として手元から受け取る。
     - ./plugins/adr-remote-mcp
   mcp: []
