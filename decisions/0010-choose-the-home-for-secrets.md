@@ -36,6 +36,7 @@ GitHub の repository secret は、どの repo のどの workflow が読める�
 
 * Good, because 秘密を足すときも入れ替えるときも、使う場所によらず同じ手順になる
 * Good, because 読まれた事実が CloudTrail に残る
+* Good, because 秘密を取れる run を trust policy で repo と ref まで絞れる。repository secret は、その repo の workflow ならどれでも読める
 * Bad, because ジョブの実行中は runner の上に秘密が載る。workflow の中の悪意あるコードからは、repository secret と同じく守れない
 * Bad, because AWS のアカウントが、すべての秘密を握る一点になる
 * Bad, because 読み出しの経路が AWS に寄るので、それが壊れるとすべての消費側が同時に止まる
