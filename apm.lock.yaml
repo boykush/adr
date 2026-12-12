@@ -55,15 +55,23 @@ dependencies:
     .claude/skills/catalog-entity/SKILL.md: sha256:f0ae813299899965717f3e9b7cf269f4df4f4f0b305989d7126d49acf60d80d5
   content_hash: sha256:e89c3bd0993f89860eb1ef0fb5b9bc8f5ab31a8824151843a8fe2c4066e398d2
 - repo_url: boykush/wiki
-  name: wiki-remote-mcp
+  name: wiki-remote
   host: github.com
-  resolved_commit: 29d89d60302247578487059899805a7da39a72b2
-  resolved_ref: 29d89d60302247578487059899805a7da39a72b2
-  version: 0.1.0
-  virtual_path: plugins/wiki-remote-mcp
+  resolved_commit: b796391ea1a15fc260315699e9aca09022c1a469
+  resolved_ref: b796391ea1a15fc260315699e9aca09022c1a469
+  version: 0.2.0
+  virtual_path: plugins/wiki-remote
   is_virtual: true
-  package_type: apm_package
-  content_hash: sha256:429f2f6cae7945a7bf079bd6838701f05f9b3f8f1a550faa4fd9d8650e917d41
+  package_type: skill_bundle
+  deployed_files:
+  - .agents/skills/bookmark
+  - .agents/skills/bookmark/SKILL.md
+  - .claude/skills/bookmark
+  - .claude/skills/bookmark/SKILL.md
+  deployed_file_hashes:
+    .agents/skills/bookmark/SKILL.md: sha256:3f7423188ea05b2bddb2b8fde07573af3f28209321116e163ffab537f15618b9
+    .claude/skills/bookmark/SKILL.md: sha256:3f7423188ea05b2bddb2b8fde07573af3f28209321116e163ffab537f15618b9
+  content_hash: sha256:01cd0c05145d9e7fdefe6dbee7ca3c76fe9dc3999b8467ac37e0bdab14509840
 deployments:
 - kind: project-relative
   target: claude
@@ -137,6 +145,24 @@ deployments:
   - ./plugins/adr-remote-mcp
   active_owner: ./plugins/adr-remote-mcp
   content_hash: sha256:7db35c60c4f6922baaf1118445ef6282dc4ed01454ea1ebab4ef6f358790eb67
+- kind: project-relative
+  target: claude
+  value: .claude/skills/bookmark
+  runtime: null
+  scope: project
+  owners:
+  - boykush/wiki/plugins/wiki-remote
+  active_owner: boykush/wiki/plugins/wiki-remote
+  content_hash: null
+- kind: project-relative
+  target: claude
+  value: .claude/skills/bookmark/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - boykush/wiki/plugins/wiki-remote
+  active_owner: boykush/wiki/plugins/wiki-remote
+  content_hash: sha256:3f7423188ea05b2bddb2b8fde07573af3f28209321116e163ffab537f15618b9
 - kind: project-relative
   target: claude
   value: .claude/skills/catalog-entity
@@ -263,6 +289,24 @@ deployments:
   - ./plugins/adr-remote-mcp
   active_owner: ./plugins/adr-remote-mcp
   content_hash: sha256:7db35c60c4f6922baaf1118445ef6282dc4ed01454ea1ebab4ef6f358790eb67
+- kind: project-relative
+  target: codex
+  value: .agents/skills/bookmark
+  runtime: null
+  scope: project
+  owners:
+  - boykush/wiki/plugins/wiki-remote
+  active_owner: boykush/wiki/plugins/wiki-remote
+  content_hash: null
+- kind: project-relative
+  target: codex
+  value: .agents/skills/bookmark/SKILL.md
+  runtime: null
+  scope: project
+  owners:
+  - boykush/wiki/plugins/wiki-remote
+  active_owner: boykush/wiki/plugins/wiki-remote
+  content_hash: sha256:3f7423188ea05b2bddb2b8fde07573af3f28209321116e163ffab537f15618b9
 - kind: project-relative
   target: codex
   value: .agents/skills/catalog-entity
@@ -403,7 +447,7 @@ mcp_target_servers:
 mcp_config_provenance:
   adr: adr-remote-mcp
   catalog: catalog-remote-mcp
-  scraps: wiki-remote-mcp
+  scraps: wiki-remote
 local_deployed_files:
 - .agents/skills/write-ade-rule
 - .agents/skills/write-ade-rule/SKILL.md
