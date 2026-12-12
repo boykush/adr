@@ -34,4 +34,4 @@ Chosen option: "commit の SHA に、バージョンタグを添える", because
 
 * Good, because 自前の物も第三者の物も同じ書き方になり、どの版を使っているかが宣言の1行で読める
 * Bad, because 自前の plugin は、バージョンタグが付くまで他のリポジトリから使えない
-* Bad, because バージョンタグの無い第三者の plugin はこの形で書けず、信頼できるかを都度確かめて取り込むことになる
+* Neutral, because 第三者がバージョンタグを打ち、使う側が `minimumReleaseAge` のような待機を効かせられるように配っているかは、その配布者を信頼するかの判断材料の1つになる

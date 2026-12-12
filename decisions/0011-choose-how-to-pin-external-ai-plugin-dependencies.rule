@@ -9,8 +9,8 @@ file "external_plugins_pinned_to_sha" {
   severity error
 }
 
-# タグの添えられていない SHA（main を添えたものも含む）を拾う。第三者の plugin にはタグが無いことが
-# あるので、自前の物だけを見る。タグの無い第三者の物は、信頼できるかを都度確かめて取り込む。
+# タグの添えられていない SHA（main を添えたものも含む）を拾う。自前の物だけを見る。
+# 第三者の物にタグが無いことは違反にせず、配布者を信頼するかの判断材料の1つにする。
 file "own_plugins_carry_version_tag" {
   ApmManifest must not contain "regex:(?m)^\\s*-\\s+boykush/[^\\s#]+#[0-9a-f]{40}([ \\t]+#[ \\t]*main)?[ \\t]*$"
   severity error
