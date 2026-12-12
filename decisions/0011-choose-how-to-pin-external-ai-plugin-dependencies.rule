@@ -1,0 +1,17 @@
+adr "0011" "Choose how to pin external AI plugin dependencies"
+
+# 書く形は <owner>/<repo>/<path>#<SHA> # <バージョンタグ>。手元の path（./ や ~/）は外から来る物ではないので見ない。
+path "ApmManifest" = "apm.yml"
+
+# ref が無い、タグだけ、branch、版の範囲のどれかで書かれた行を拾う。自前も第三者も同じ。
+file "external_plugins_pinned_to_sha" {
+  ApmManifest must not contain "regex:(?m)^\\s*-\\s+\\w[\\w.-]*/[^\\s#]+(#\\S{1,39}|#\\S{41,}|#\\S*[^0-9a-f\\s]\\S*)?([ \\t]+#.*)?[ \\t]*$"
+  severity error
+}
+
+# タグの添えられていない SHA（main を添えたものも含む）を拾う。第三者の plugin にはタグが無いことが
+# あるので、自前の物だけを見る。タグの無い第三者の物は、信頼できるかを都度確かめて取り込む。
+file "own_plugins_carry_version_tag" {
+  ApmManifest must not contain "regex:(?m)^\\s*-\\s+boykush/[^\\s#]+#[0-9a-f]{40}([ \\t]+#[ \\t]*main)?[ \\t]*$"
+  severity error
+}

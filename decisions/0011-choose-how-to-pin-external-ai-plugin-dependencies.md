@@ -1,0 +1,36 @@
+---
+status: accepted
+date: 2026-12-12
+---
+
+# Choose how to pin external AI plugin dependencies
+
+## Context and Problem Statement
+
+リポジトリの外から来る AI 向けの plugin は、apm で宣言している（[ADR-0003](0003-choose-the-manager-for-external-ai-plugin-dependencies.md)）。宣言の1行には、どの plugin を使うかに加えて、どの時点のものを使うかを書く。その書き方で、入る中身と、更新が来るきっかけが決まる。
+
+ここで決めるのは plugin を使う側の書き方で、自前の plugin か第三者の plugin かは問わない。配る側がどう配るかは含めない。
+
+外から来る plugin への依存を、どう指定するか。
+
+## Decision Drivers
+
+* 使っている plugin の版が変わったときだけ、更新が来ること
+* 公開された直後の版を避けられること
+* 同じ指定から、いつも同じ中身が入ること
+
+## Considered Options
+
+* commit の SHA に、バージョンタグを添える
+* commit の SHA だけ
+* バージョンタグだけ
+* 版の範囲
+
+## Decision Outcome
+
+Chosen option: "commit の SHA に、バージョンタグを添える", because 中身は SHA が固定し、更新はタグで追える。更新が来るのは plugin の新しい版が出たときだけで、タグの日時から公開後の日数を数えて待てる。SHA だけでは追う版が無く、main の最新の commit を追うことになり、plugin と関係の無い commit でも更新が来る。その更新には日時も渡らず、待てない。バージョンタグだけでは、タグが別の commit に付け替えられると、同じ指定が別の中身を指す。版の範囲では、どの版が入るかが指定から決まらず、apm は範囲に合う最新の版を、公開からの日数を見ずに選ぶ。
+
+### Consequences
+
+* Good, because どの版を使っているかが、宣言の1行で読める
+* Bad, because バージョンタグの無い第三者の plugin はこの形で書けず、信頼できるかを都度確かめて取り込むことになる
